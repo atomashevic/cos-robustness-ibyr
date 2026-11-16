@@ -22,15 +22,17 @@ Full description of the reported pipeline, with page references and ambiguities:
 | --- | --- |
 | Proposal sent to COS | 2026-10-12 ([`docs/proposal.md`](docs/proposal.md)) |
 | Proposal accepted | 2026-10-22 |
-| Preregistration sent to COS | ([`docs/preregistration_draft.md`](docs/preregistration_draft.md)) |
-| Preregistration reviewed and approved | |
+| Preregistration sent to COS | 2026-11-01 ([`docs/preregistration_draft.md`](docs/preregistration_draft.md)) |
+| Preregistration reviewed and approved | 2026-11-02 (feedback: record the registered commit hash) |
+| Registered on OSF | 2026-11-09, public, no embargo: https://osf.io/ma4g3/ (registered commit `5cb7ddf`) |
 | Data downloaded | not yet ([`docs/data_sources.md`](docs/data_sources.md)) |
 | Variable names verified against codebooks | not yet ([`config/variables.yaml`](config/variables.yaml)) |
-| Data prepared, descriptives only (N, countries, missingness, omega) | |
-| Registered on OSF | |
-| Baseline run and compared to Table 1 | blocked until registration |
-| 48 specifications run | blocked until registration |
-| Outcome report sent | |
+| Data prepared, descriptives only (N, countries, missingness, omega) | not yet |
+| Baseline run and compared to Table 1 | not yet |
+| 48 specifications run | not yet |
+| Outcome report sent | due 2026-12-01 |
+
+Changes to the code or specifications after commit `5cb7ddf` are logged in [`reports/deviations.md`](reports/deviations.md).
 
 ## The multiverse
 
