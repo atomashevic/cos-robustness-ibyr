@@ -9,8 +9,8 @@ paper_id: IBYR
 # the plan is written before anything is run). Set registered: true and the
 # OSF link only after the editor approves and the OSF registration exists.
 registration:
-  registered: false
-  osf_url: ""
+  registered: true
+  osf_url: "https://osf.io/ma4g3/"
 focal_term: "att_cwc:democracy"
 outcome: life_satisfaction
 
