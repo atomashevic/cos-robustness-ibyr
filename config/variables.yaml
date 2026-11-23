@@ -12,8 +12,8 @@ individual:
   country_id:        {var: cntry,    verified: false, source: "", note: "ISO 3166-1 numeric country code"}
   country_iso2:      {var: cntry_AN, verified: false, source: ""}
   study:             {var: study,    verified: false, source: "", note: "EVS or WVS component"}
-  year:              {var: S020,     verified: false, source: "", note: "fieldwork year, needed for d04 alternatives"}
-  respondent_id:     {var: S007,     verified: false, source: ""}
+  year:              {var: year,     verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 16 (PDF p. 45): 'year - Year survey', values 2017 to 2020", note: "fieldwork year, needed for d04 alternatives; the file has no S020"}
+  respondent_id:     {var: uniqid,   verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 8 (PDF p. 37): 'uniqid - Unified respondent number (Joint)', ISO country code + source wave + case number", note: "the file has no S007; unique across all 135,000 rows"}
 
   life_satisfaction: {var: A170, verified: false, source: "", coding: "1 completely dissatisfied to 10 completely satisfied"}
 
