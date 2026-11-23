@@ -5,61 +5,69 @@
 # When you verify an entry, set verified: true and fill `source` with the codebook
 # document and page or variable label. Do not take names from memory (README.md, rule 2).
 #
-# Missing-value codes in the joint file are negative (-1 don't know, -2 no answer,
-# -4 not asked, -5 missing). Verify this list in the codebook too.
+# Missing-value codes in the joint file are negative: -1 don't know, -2 no answer,
+# -3 not applicable, -4 not asked in survey, -5 missing: other. Checked in
+# ZA7505_cdb.pdf (v2.0.0), e.g. A170 on codebook p. 92. na_negative() in R/utils.R
+# sets every negative value to NA.
+#
+# Codebook citations: ZA7505_cdb.pdf in data/raw/za7505_v2/ (v2.0.0, 2021-07-07).
+# PDF page = printed codebook page + 29.
 
 individual:
-  country_id:        {var: cntry,    verified: false, source: "", note: "ISO 3166-1 numeric country code"}
-  country_iso2:      {var: cntry_AN, verified: false, source: ""}
-  study:             {var: study,    verified: false, source: "", note: "EVS or WVS component"}
+  country_id:        {var: cntry,    verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook pp. 10 to 11 (PDF pp. 39 to 40): 'cntry - Country (ISO 3166-1 Numeric code)'", note: "ISO 3166-1 numeric country code; one-to-one with cntry_AN"}
+  country_iso2:      {var: cntry_AN, verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook pp. 12 to 13 (PDF pp. 41 to 42): 'cntry_AN - Country (ISO 3166-1 Alpha-2 code)'"}
+  study:             {var: study,    verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 1 (PDF p. 30): 'study - Study', 1 EVS, 2 WVS", note: "DE, RO, RS, RU and UA have both an EVS and a WVS sample under one country code"}
   year:              {var: year,     verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 16 (PDF p. 45): 'year - Year survey', values 2017 to 2020", note: "fieldwork year, needed for d04 alternatives; the file has no S020"}
   respondent_id:     {var: uniqid,   verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 8 (PDF p. 37): 'uniqid - Unified respondent number (Joint)', ISO country code + source wave + case number", note: "the file has no S007; unique across all 135,000 rows"}
 
-  life_satisfaction: {var: A170, verified: false, source: "", coding: "1 completely dissatisfied to 10 completely satisfied"}
+  life_satisfaction: {var: A170, verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 92 (PDF p. 121): 'A170 - Satisfaction with your life', EVS5 Q10, WVS7 Q49", coding: "1 completely dissatisfied to 10 completely satisfied (value labels: 1 Dissatisfied, 10 Satisfied)"}
 
-  regime_strong_leader: {var: E114, verified: false, source: "", coding: "1 very good to 4 very bad; reverse so higher = more anti-democratic"}
-  regime_experts:       {var: E115, verified: false, source: "", coding: "as above"}
-  regime_army:          {var: E116, verified: false, source: "", coding: "as above"}
-  regime_democratic:    {var: E117, verified: false, source: "", note: "not used in the article's scale; kept for descriptives only"}
+  regime_strong_leader: {var: E114, verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 178 (PDF p. 207): 'E114 - Political system: Having a strong leader', EVS5 Q43A, WVS7 Q235", coding: "1 very good, 2 fairly good, 3 fairly bad, 4 very bad; reverse so higher = more anti-democratic"}
+  regime_experts:       {var: E115, verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 179 (PDF p. 208): 'E115 - Political system: Having experts make decisions', EVS5 Q43B, WVS7 Q236", coding: "as above"}
+  regime_army:          {var: E116, verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 180 (PDF p. 209): 'E116 - Political system: Having the army rule', EVS5 Q43C, WVS7 Q237", coding: "as above", note: "Codebook lists data not available for WVS7 Egypt only (all 1,200 coded -4). In the file, Turkey is -5 for all 2,415 respondents and Cyprus for 500 of 1,000; neither is documented in the v2.0.0 codebook or errata."}
+  regime_democratic:    {var: E117, verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 181 (PDF p. 210): 'E117 - Political system: Having a democratic political system', EVS5 Q43D, WVS7 Q238", note: "not used in the article's scale; kept for descriptives only"}
 
-  sex:            {var: X001,     verified: false, source: ""}
-  age:            {var: X003,     verified: false, source: ""}
-  education:      {var: X025A_01, verified: false, source: "", note: "check which education variable is harmonised across EVS and WVS in the joint file; X025R (3 levels) is the fallback"}
-  marital_status: {var: X007,     verified: false, source: ""}
-  employment:     {var: X028,     verified: false, source: ""}
+  sex:            {var: X001,     verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 260 (PDF p. 289): 'X001 - Sex', 1 male, 2 female"}
+  age:            {var: X003,     verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 262 (PDF p. 291): 'X003 - Age', constructed from year of birth in EVS5", note: "top-coded at 82 ('82 and older') for data protection"}
+  education:      {var: X025A_01, verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 314 (PDF p. 343): 'X025A_01 - Highest educational level attained - Respondent: ISCED-code one digit', 0 less than primary to 8 doctoral", note: "codebook calls it harmonised (ISCED 2011). X025R (p. 315, 3 levels; EVS5 from ESS-edulvlb, WVS7 from ISCED) is also harmonised and has the same missing cases in the file."}
+  marital_status: {var: X007,     verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 310 (PDF p. 339): 'X007 - Marital status', 1 married to 6 single/never married", note: "EVS5 registered partnership recoded to 2 living together as married"}
+  employment:     {var: X028,     verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 322 (PDF p. 351): 'X028 - Employment status Respondent', 1 full time to 8 other", note: "EVS5 military service, disabled and other recoded to 8 other"}
 
-  weight_design:  {var: gwght, verified: false, source: "", note: "not used (d09 set aside)"}
+  weight_design:  {var: gwght, verified: true, source: "ZA7505_cdb.pdf (v2.0.0), codebook p. 42 (PDF p. 71): 'gwght - Weight', calibration on age, sex, education and region", note: "not used (d09 set aside)"}
 
 country:
   democracy_vdem:
-    source: "V-Dem Country-Year dataset v11.1, doi 10.23696/vdemds21"
+    source: "V-Dem Country-Year dataset v11.1, doi 10.23696/vdemds21. V-Dem Codebook v11.1, section 2.1.1, p. 43 (PDF p. 44): 'Electoral democracy index (D) (v2x_polyarchy)', interval, low to high (0-1). Column v2x_polyarchy in V-Dem-CY-Full+Others-v11.1.csv."
     var: v2x_polyarchy
-    verified: false
+    verified: true
   democracy_vdem_liberal:
-    source: "V-Dem Country-Year dataset v11.1, doi 10.23696/vdemds21"
+    source: "V-Dem Country-Year dataset v11.1, doi 10.23696/vdemds21. V-Dem Codebook v11.1, section 2.1.2, p. 44 (PDF p. 45): 'Liberal democracy index (D) (v2x_libdem)', interval, low to high (0-1). Column v2x_libdem in V-Dem-CY-Full+Others-v11.1.csv."
     var: v2x_libdem
-    verified: false
+    verified: true
   gdp_pc_ppp:
-    source: "World Bank WDI, GDP per capita, PPP (constant 2017 international $). Baseline reading: the article does not say constant or current prices."
+    source: "World Bank WDI Database Archives (API source 57), version 202209 (2022 Sep). Series id NY.GDP.PCAP.PP.KD in wdi_202209_raw.json. Baseline reading: the article does not say constant or current prices."
     var: NY.GDP.PCAP.PP.KD
-    verified: false
+    verified: true
+    note: "The archive labels the series 'GDP per capita, PPP (constant 2011 international $)', but the values are on the 2017 base (see docs/data_sources.md, Serbia 2018 check)."
   government_effectiveness:
-    source: "World Bank WGI, Government Effectiveness estimate (GE.EST)"
+    source: "WGI 2022 update, wgidataset-2022-1-.xlsx, sheet 'GovernmentEffectiveness', column 'Estimate' (row 15 header; approx. -2.5 weak to 2.5 strong). Written as GE.EST in wgi.csv by R/tidy_worldbank.R."
     var: GE.EST
-    verified: false
+    verified: true
   political_stability:
-    source: "World Bank WGI, Political Stability and Absence of Violence estimate (PV.EST)"
+    source: "WGI 2022 update, wgidataset-2022-1-.xlsx, sheet 'Political StabilityNoViolence' ('Political Stability and Absence of Violence/Terrorism'), column 'Estimate'. Written as PV.EST in wgi.csv by R/tidy_worldbank.R."
     var: PV.EST
-    verified: false
+    verified: true
   control_of_corruption:
-    source: "World Bank WGI, Control of Corruption estimate (CC.EST); the article calls this 'perceptions of corruption'"
+    source: "WGI 2022 update, wgidataset-2022-1-.xlsx, sheet 'ControlofCorruption' ('Control of Corruption'; 'Reflects perceptions of the extent to which public power is exercised for private gain'), column 'Estimate'. Written as CC.EST in wgi.csv by R/tidy_worldbank.R. The article calls this 'perceptions of corruption'."
     var: CC.EST
-    verified: false
+    verified: true
   income_group:
-    source: "World Bank country classification (record the fiscal year used)"
-    var: ""
-    verified: false
+    source: "OGHIST.xlsx, sheet 'Country Analytical History', column headed 'FY22' (row 5) with 'Data for calendar year: 2020' (row 6); codes L, LM, UM, H (rows 7 to 10, GNI per capita, Atlas method). Written as income_group in wb_classification.csv by R/tidy_worldbank.R."
+    var: income_group
+    verified: true
+    note: "Fiscal year FY22, classification of 1 July 2021. Venezuela is unclassified in FY22."
   region:
-    source: "World Bank region classification"
-    var: ""
-    verified: false
+    source: "CLASS.xlsx, sheet 'List of economies', column 'Region' (current release, file dated 2025-04-21). Written as region in wb_classification.csv by R/tidy_worldbank.R."
+    var: region
+    verified: true
+    note: "Current release, not the 2020 or 2022 file; region assignments for the study countries not yet checked against an earlier release (docs/data_sources.md)."
