@@ -1,0 +1,12 @@
+Environment: R R version 4.6.2 (2026-10-29); lme4 1.1.35.1; Matrix 1.7.6; mice 3.19.0; lavaan 0.7.2 
+  quantity  published       rebuilt    difference
+  estimate     -0.230 -2.579614e-01 -2.796138e-02
+ std_error      0.080  9.196927e-02  1.196927e-02
+   p_value      0.002  5.035455e-03  3.035455e-03
+  ci_lower     -0.380 -4.382216e-01 -5.822163e-02
+  ci_upper     -0.090 -7.770113e-02  1.229887e-02
+     n_obs 131846.000  1.306230e+05 -1.223000e+03
+  n_groups     78.000  7.700000e+01 -1.000000e+00
+Countries excluded from the baseline model: TWN (1223 respondents) 
+
+Report the gap as a result. Do not adjust the pipeline to close it (README.md, rule 5).

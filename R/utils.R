@@ -33,6 +33,28 @@ check_registered <- function(specs = read_specs()) {
 
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
+# Model runs use lme4 1.1.35.1, the version R/06_fit_spec.R was written and
+# tested against. lme4 1.1-38 and later skip the gradient and Hessian
+# convergence checks above 10,000 observations, which changes how fits are
+# classified (reports/claims.md, lme4 rows). The project library Rlib/ is put
+# first by .Rprofile; install it with R/00_packages.R.
+LME4_VERSION <- "1.1.35.1"
+check_environment <- function() {
+  v <- if ("lme4" %in% loadedNamespaces()) getNamespaceVersion("lme4") else as.character(utils::packageVersion("lme4"))
+  v <- as.character(package_version(v))   # "1.1-35.1" -> "1.1.35.1"
+  if (package_version(v) != package_version(LME4_VERSION)) {
+    stop("lme4 ", v, " is loaded; model runs need lme4 ", LME4_VERSION,
+         " from Rlib/ (run from the repository root; install with R/00_packages.R).", call. = FALSE)
+  }
+  if (!is.null(getOption("lmerControl"))) {
+    stop("options(lmerControl) is set; it would change the convergence checks.", call. = FALSE)
+  }
+  invisible(list(R = R.version.string, lme4 = as.character(v),
+                 Matrix = as.character(utils::packageVersion("Matrix")),
+                 mice = as.character(utils::packageVersion("mice")),
+                 lavaan = as.character(utils::packageVersion("lavaan"))))
+}
+
 # Warn loudly if any variable mapping is still unverified against the codebook.
 warn_unverified <- function(vars = read_vars()) {
   flat <- c(vars$individual, vars$country)

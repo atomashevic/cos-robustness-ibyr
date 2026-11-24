@@ -1,0 +1,8 @@
+run: 2026-11-24 19:41:22 CET
+environment: R R version 4.6.2 (2026-10-29); lme4 1.1.35.1; Matrix 1.7.6; mice 3.19.0; lavaan 0.7.2
+md5 data/derived/analytic.rds: d58197af5502df7b8165c714f77bf9c9
+md5 data/derived/imputations.rds: a87cb005307a5f70b5a751a0e1348ede
+pooling: Rubin's rules: within-imputation model-based SEs (lme4, ML) combined with between-imputation variance; df = 57497.358
+converged: TRUE; notes: NA
+model N: 130623 respondents, 77 countries
+countries excluded from the model: TWN (1223 respondents)

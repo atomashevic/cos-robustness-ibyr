@@ -13,6 +13,7 @@ results/fits/
 *.rda
 
 # R
+Rlib/
 .Rhistory
 .Rproj.user/
 .Rapp.history

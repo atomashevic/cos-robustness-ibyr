@@ -6,6 +6,8 @@ source("R/06_fit_spec.R")
 
 specs <- read_specs()
 check_registered(specs)
+env <- check_environment()
+cat("Environment:", paste(names(env), unlist(env), sep = " ", collapse = "; "), "\n")
 
 analytic <- readRDS(file.path(paths$derived, "analytic.rds"))
 imp      <- readRDS(file.path(paths$derived, "imputations.rds"))
