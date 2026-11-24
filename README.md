@@ -25,14 +25,15 @@ Full description of the reported pipeline, with page references and ambiguities:
 | Preregistration sent to COS | 2026-11-01 ([`docs/preregistration_draft.md`](docs/preregistration_draft.md)) |
 | Preregistration reviewed and approved | 2026-11-02 (feedback: record the registered commit hash) |
 | Registered on OSF | 2026-11-09, public, no embargo: https://osf.io/ma4g3/ (registered commit `5cb7ddf`) |
-| Data downloaded | not yet ([`docs/data_sources.md`](docs/data_sources.md)) |
-| Variable names verified against codebooks | not yet ([`config/variables.yaml`](config/variables.yaml)) |
-| Data prepared, descriptives only (N, countries, missingness, omega) | not yet |
-| Baseline run and compared to Table 1 | not yet |
+| Data downloaded | country-level sources 2026-11-16; ZA7505 v2.0.0 (the registered vintage, supplied by GESIS data services) 2026-11-23 ([`docs/data_sources.md`](docs/data_sources.md)) |
+| Variable names verified against codebooks | done 2026-11-23, every entry cites a codebook or source-file page ([`config/variables.yaml`](config/variables.yaml)) |
+| Data prepared, descriptives only (N, countries, missingness, omega) | done 2026-11-23: 131,846 respondents in 78 countries, as in the article; three-item omega 0.631 (article .63) ([`reports/claims.md`](reports/claims.md)) |
+| Multiple imputation | done 2026-11-23: m = 20, 10 iterations, registered methods, 20 parallel workers |
+| Baseline run and compared to Table 1 | done 2026-11-24 and independently verified: b = -0.258 (SE 0.092, p = .005) against -0.23 (0.08); the model used 130,623 respondents in 77 countries (Taiwan has no GDP value and is excluded) ([`results/baseline_comparison.csv`](results/baseline_comparison.csv), [`reports/claims.md`](reports/claims.md)) |
 | 48 specifications run | not yet |
 | Outcome report sent | due 2026-12-01 |
 
-Changes to the code or specifications after commit `5cb7ddf` are logged in [`reports/deviations.md`](reports/deviations.md).
+Deviations from the registered plan after commit `5cb7ddf` are logged in [`reports/deviations.md`](reports/deviations.md). Bug fixes in our own code and decisions about the computing environment are logged in [`reports/claims.md`](reports/claims.md).
 
 ## The multiverse
 
@@ -52,35 +53,46 @@ Five decisions are varied (3 × 2 × 2 × 2 × 2 = 48 specifications). Definitio
 config/        specifications.yaml (the five dimensions), variables.yaml (codebook mapping)
 data/          raw/, external/, derived/   (all gitignored; see data/README.md)
 docs/          focal result, proposal, preregistration draft, data sources
-R/             pipeline scripts, run in numeric order
-reports/       claims ledger and stage reports
-results/       spec grid, multiverse results file, baseline comparison
+R/             numbered pipeline scripts, run in numeric order; fetch_wdi.R and tidy_worldbank.R prepare the
+               World Bank files and run before 03; utils.R holds shared helpers
+Rlib/          project R library holding only the pinned lme4 1.1.35.1 (gitignored; see Running)
+reports/       claims ledger (claims.md) and deviations log (deviations.md)
+results/       spec grid, descriptives, imputation log, baseline outputs, multiverse results file
 tests/         checks that run without data
+verification/  scripts from the independent checks of lme4 and the baseline, kept as run: they use absolute
+               paths of the session they ran in and do not rerun as is; lme4_audit/ checked lme4 2.0.6 (see its README)
+.Rprofile      puts Rlib/ first on the library path
 ```
 
 ## Running
 
-Run from the repository root with R 4.3 or later.
+Run from the repository root. The runs so far used R 4.6.2.
 
 ```r
-source("R/00_packages.R")          # installs missing packages
+source("R/00_packages.R")          # installs missing packages into the user library, lme4 1.1.35.1 into Rlib/
 ```
+
+Model runs use lme4 1.1.35.1, the version `R/06_fit_spec.R` was written and tested against. lme4 1.1-38 and later skip the gradient and Hessian convergence checks for models with more than 10,000 observations, which changes how fits are classified. The pinned copy lives in `Rlib/`, and `.Rprofile` puts it first on the library path, so run the scripts from the repository root and never with `--vanilla` or `--no-init-file`. `check_environment()` in `R/utils.R` stops the baseline and multiverse scripts under any other lme4.
 
 ```bash
 Rscript R/01_build_spec_grid.R          # works now: writes results/spec_grid.csv
 Rscript tests/test_spec_grid.R          # works now, no data needed
 Rscript tests/test_fit_spec_simulated.R # works now: fitting code on simulated data
+Rscript R/fetch_wdi.R                   # downloads WDI GDP per capita (archive release 2022 Sep)
+Rscript R/tidy_worldbank.R              # converts the downloaded WGI and classification files
 Rscript R/02_prepare_individual.R       # needs data/raw/ (Joint EVS/WVS)
 Rscript R/03_prepare_country.R          # needs data/external/
 Rscript R/04_build_analytic.R           # analytic sample + descriptives for the preregistration
-Rscript R/05_impute.R                   # multiple imputation, 30 to 90 minutes
-Rscript R/07_run_baseline.R             # after registration: baseline vs Table 1
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 Rscript R/05_impute.R   # multiple imputation, needs 21+ cores (see below)
+Rscript R/07_run_baseline.R             # after registration: baseline vs Table 1, about 5 minutes
 Rscript R/08_run_multiverse.R           # after registration: all 48 specifications
 ```
 
 `R/06_fit_spec.R` holds the functions that fit one specification; the run scripts source it.
 
-The two run scripts refuse to fit models until `registration.registered` is set to `true` in `config/specifications.yaml`. COS requires the plan to be written before anything is run.
+`R/05_impute.R` runs `mice::futuremice()` with 20 workers, one per imputation, so R must have at least 21 logical cores available, as counted by `parallelly::availableCores()` (which respects container, cgroup and job-scheduler limits); the script stops if fewer are available. The imputations depend on the seed and on the worker count, which is fixed in the script. One iteration of one imputation took about 9.5 minutes on one laptop core, so a serial run on the laptop would take about 31 hours. The run of 2026-11-23 on a 48-thread server (20 workers, one imputation each) took 1 hour 13 minutes, about 7.3 minutes per iteration (log: `results/imputation_run_pvgpu2.log`).
+
+The baseline and multiverse scripts refuse to fit models until `registration.registered` is `true` and `registration.osf_url` is set in `config/specifications.yaml`, and unless lme4 1.1.35.1 is loaded. COS requires the plan to be written before anything is run.
 
 
 ## Rules

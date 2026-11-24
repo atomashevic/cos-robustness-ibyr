@@ -1,0 +1,34 @@
+start 2026-11-23T16:15:04+01:00 host pvgpu2
+Methods:
+   life_satisfaction regime_strong_leader       regime_experts 
+               "pmm"                "pmm"                "pmm" 
+         regime_army                  sex                  age 
+               "pmm"             "logreg"                "pmm" 
+           education       marital_status           employment 
+           "polyreg"            "polyreg"            "polyreg" 
+             country 
+                  "" 
+futuremice: m = 20, maxit = 10, n.core = 20, parallelseed = 20261012; start 2026-11-23 16:15:06
+There were 20 warnings (use warnings() to see them)
+End 2026-11-23 17:28:23 
+Methods used:
+   life_satisfaction regime_strong_leader       regime_experts 
+               "pmm"                "pmm"                "pmm" 
+         regime_army                  sex                  age 
+               "pmm"             "logreg"                "pmm" 
+           education       marital_status           employment 
+           "polyreg"            "polyreg"            "polyreg" 
+             country 
+                  "" 
+m = 20  iterations = 10 
+Logged events: 10 
+          dep meth                    out
+1 regime_army  pmm countryEGY, countryTUR
+Session:
+[1] "R version 4.6.2 (2026-10-29)"
+mice 3.19.0 
+nnet 7.3.21 
+Rcpp 1.1.2 
+future 1.82.0 
+furrr 0.4.0 
+exit 0 end 2026-11-23T17:28:24+01:00

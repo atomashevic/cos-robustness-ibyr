@@ -16,7 +16,8 @@
 # derived from settings.seed (passed as parallelseed). The imputations are
 # reproducible for a given seed AND n_core; changing n_core changes them.
 # One step (one iteration of one imputation) took about 9.5 minutes on one
-# core, so with n_core = m = 20 a run takes about 10 steps of wall time.
+# laptop core and about 7.3 minutes per worker on a 48-thread server, where
+# the full run (n_core = m = 20, 10 steps of wall time) took 1 h 13 min.
 # Run with OMP_NUM_THREADS=1 and OPENBLAS_NUM_THREADS=1 so workers do not
 # oversubscribe the cores.
 
