@@ -30,7 +30,7 @@ Full description of the reported pipeline, with page references and ambiguities:
 | Data prepared, descriptives only (N, countries, missingness, omega) | done 2026-11-23: 131,846 respondents in 78 countries, as in the article; three-item omega 0.631 (article .63) ([`reports/claims.md`](reports/claims.md)) |
 | Multiple imputation | done 2026-11-23: m = 20, 10 iterations, registered methods, 20 parallel workers |
 | Baseline run and compared to Table 1 | done 2026-11-24 and independently verified: b = -0.258 (SE 0.092, p = .005) against -0.23 (0.08); the model used 130,623 respondents in 77 countries (Taiwan has no GDP value and is excluded) ([`results/baseline_comparison.csv`](results/baseline_comparison.csv), [`reports/claims.md`](reports/claims.md)) |
-| 48 specifications run | not yet |
+| 48 specifications run | done 2026-11-24 and independently verified: 48 of 48 converged ([`results/multiverse_results.csv`](results/multiverse_results.csv); summaries from `R/09_summarize_multiverse.R`; [`reports/claims.md`](reports/claims.md)) |
 | Outcome report sent | due 2026-12-01 |
 
 Deviations from the registered plan after commit `5cb7ddf` are logged in [`reports/deviations.md`](reports/deviations.md). Bug fixes in our own code and decisions about the computing environment are logged in [`reports/claims.md`](reports/claims.md).
@@ -57,7 +57,7 @@ R/             numbered pipeline scripts, run in numeric order; fetch_wdi.R and 
                World Bank files and run before 03; utils.R holds shared helpers
 Rlib/          project R library holding only the pinned lme4 1.1.35.1 (gitignored; see Running)
 reports/       claims ledger (claims.md) and deviations log (deviations.md)
-results/       spec grid, descriptives, imputation log, baseline outputs, multiverse results file
+results/       spec grid, descriptives, imputation log, baseline outputs, multiverse results and summaries
 tests/         checks that run without data
 verification/  scripts from the independent checks of lme4 and the baseline, kept as run: they use absolute
                paths of the session they ran in and do not rerun as is; lme4_audit/ checked lme4 2.0.6 (see its README)
@@ -85,7 +85,8 @@ Rscript R/03_prepare_country.R          # needs data/external/
 Rscript R/04_build_analytic.R           # analytic sample + descriptives for the preregistration
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 Rscript R/05_impute.R   # multiple imputation, needs 21+ cores (see below)
 Rscript R/07_run_baseline.R             # after registration: baseline vs Table 1, about 5 minutes
-Rscript R/08_run_multiverse.R           # after registration: all 48 specifications
+Rscript R/08_run_multiverse.R           # after registration: all 48 specifications, about 70 minutes
+Rscript R/09_summarize_multiverse.R     # summary tables for the report, incl. excluded countries; fits no models
 ```
 
 `R/06_fit_spec.R` holds the functions that fit one specification; the run scripts source it.

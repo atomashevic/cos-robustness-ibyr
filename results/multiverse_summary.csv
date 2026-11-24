@@ -1,0 +1,19 @@
+"quantity","value"
+"specifications",48
+"converged",48
+"not converged",0
+"estimate negative",48
+"95% CI excludes 0",48
+"p < .05",48
+"p < .01",40
+"estimate min",-0.418493272754336
+"estimate median",-0.331034084770487
+"estimate max",-0.238221598550213
+"effect_size min",-0.0215104999117782
+"effect_size median",-0.0187749918467731
+"effect_size max",-0.0155350686047749
+"statistic (t or z) min",-3.36162515505308
+"statistic (t or z) max",-2.38459249741137
+"p min",0.000775335160779391
+"p max",0.0170980491088869
+"distinct d04 x a01 x d02 cells (a02 and d06 held aside)",12
