@@ -15,7 +15,7 @@
 
 ☒ results_IBYR.csv, as set out in the Results File Specification
 
-☒ Your code, as run: https://github.com/atomashevic/cos-robustness-ibyr. The multiverse ran at commit `ea40556`. The results file, the script that writes it (`R/10_cos_results_file.R`), the summaries and this report are at commit [COMMIT].
+☒ Your code, as run: https://github.com/atomashevic/cos-robustness-ibyr. The multiverse ran at commit `ea40556`. The results file, the script that writes it (`R/10_cos_results_file.R`), the summaries and this report are at commit `813b090`.
 
 ## 3. Execution
 
