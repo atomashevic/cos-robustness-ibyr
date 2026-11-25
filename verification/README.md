@@ -14,6 +14,14 @@ repository root so `.Rprofile` loads the pinned lme4.
   `results/baseline_per_imputation.csv`), `reimpl_baseline.R` (independent
   reimplementation), `table1_full.R` (all Table 1 terms), `compare_to_07.R`.
   Claims rows: "Baseline verification", "Baseline against all of Table 1".
+- `multiverse/`: verification of the 48-specification multiverse (workflow
+  wf_655b2d9a-dff). `refit_common.R`, `refit_cc.R` and `refit_mi.R` refit
+  complete-case IBYR_25, 30, 31, 37, 43 and imputed IBYR_02, 03, 04, 05, 12
+  without the project's fitting code; `audit_results.R` recomputes p, CI and N
+  for all 48 rows; `a02_d06_refit.R` and `pair_deltas.R` check the a02 and d06
+  options. Aggregate outputs (comparisons with the results file and
+  per-imputation estimates; no respondent data) are in `multiverse/out/`.
+  Claims row: "Multiverse verification".
 
 `results/imputation_run_pvgpu2.log` is the log of the `R/05_impute.R` run on
 pvgpu2 (2026-11-23, 16:15 to 17:28).

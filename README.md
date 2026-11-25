@@ -87,6 +87,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 Rscript R/05_impute.R   # multiple impu
 Rscript R/07_run_baseline.R             # after registration: baseline vs Table 1, about 5 minutes
 Rscript R/08_run_multiverse.R           # after registration: all 48 specifications, about 70 minutes
 Rscript R/09_summarize_multiverse.R     # summary tables for the report, incl. excluded countries; fits no models
+Rscript R/10_cos_results_file.R         # writes results/results_IBYR.csv in the COS Results File Specification
 ```
 
 `R/06_fit_spec.R` holds the functions that fit one specification; the run scripts source it.

@@ -16,4 +16,6 @@
 "statistic (t or z) max",-2.38459249741137
 "p min",0.000775335160779391
 "p max",0.0170980491088869
+"Rubin (1987) df, imputed specifications, min",56762.3843738306
+"Rubin (1987) df, imputed specifications, max",67533.5241506093
 "distinct d04 x a01 x d02 cells (a02 and d06 held aside)",12
