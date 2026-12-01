@@ -8,7 +8,7 @@ Every number in this report is recorded in `reports/claims.md`, with the script 
 | --- | --- |
 | Analyst | Aleksandar Tomašević (University of Belgrade, Institute of Physics Belgrade) |
 | Paper ID | IBYR |
-| Date completed | 2026-11-25 |
+| Date completed | 2026-11-25 (section 4 revised 2026-12-01 after COS review; no result changed) |
 | Preregistration approved on | 2026-11-02 (registered on OSF 2026-11-09, https://osf.io/ma4g3/, registered commit `5cb7ddf`) |
 
 ## 2. Materials submitted
@@ -39,11 +39,22 @@ Every number in this report is recorded in `reports/claims.md`, with the script 
 
 ## 4. Differences from the registered preregistration
 
-☒ None: the study ran as registered
+☐ None: the study ran as registered
 
-☐ Differences, described below
+☒ Differences, described below
 
-The registered text names the fieldwork-year variable `S020`, which ZA7505 v2.0.0 does not contain; the fieldwork-year option uses the file's survey-year variable `year` instead (section 7). The contextual term (a02) and the governance controls (d06) ran as registered; section 7 explains why they cannot move the focal estimate.
+The table lists how the code the multiverse ran at (commit `ea40556`) differs from the code at the registered commit (`5cb7ddf`). None of the differences changes a registered dimension, option, setting or seed: `R/06_fit_spec.R` is identical at the two commits, and `config/specifications.yaml` differs only in the registration flag and the OSF link. All were made before any outcome model was fitted.
+
+| Dimension / option | What changed | Why |
+| --- | --- | --- |
+| d02 Missing data, `orig_mi`: imputation methods | `R/05_impute.R` converts the data to a plain data frame before the imputation methods are chosen, so binary and nominal variables are imputed by logistic and multinomial regression. | The registered script passed a tibble to `make.method()`, which would have imputed the factors by predictive mean matching. The registered plan specifies logistic and multinomial regression, so the fix makes the code match the plan (section 3). |
+| d02 Missing data, `orig_mi`: parallel run | `R/05_impute.R` runs the imputation with `mice::futuremice()` over 20 workers, with the registered seed passed as `parallelseed`. The registered script called `mice()` serially with that seed. Method, m, iterations and the imputation model are unchanged. | With the registered methods a serial run would take about 31 hours. Each worker has its own random-number stream, so the random draws differ from those of a serial run with the same seed. |
+| d04 Democracy measure, `alt_vdem_fieldwork`; variable mapping | `config/variables.yaml` maps the survey year to `year` and the respondent identifier to `uniqid`, in place of `S020` and `S007`. | ZA7505 v2.0.0 contains neither `S020` nor `S007`; `year` is its survey-year variable and `uniqid` its respondent number (section 7). |
+| d06 Country-level controls (both options): income group and region | `config/variables.yaml` records the source and variable for the World Bank income group (FY22 classification) and region, which were blank in the registered configuration. | The registered plan includes both controls. The registered configuration named the World Bank classifications but left the variable, the fiscal year and the source file to be recorded. |
+| Country-level inputs: added scripts | `R/fetch_wdi.R` and `R/tidy_worldbank.R` were added. They download the WDI GDP series and convert the World Bank workbooks into the files that `R/03_prepare_country.R` reads. | The registered code read these files but had no script that built them. |
+| All specifications: lme4 version | `R/07_run_baseline.R` and `R/08_run_multiverse.R` call a new check, `check_environment()` in `R/utils.R`, and stop unless lme4 1.1.35.1 is loaded; `R/00_packages.R` installs that version into a project library. | lme4 1.1-38 and later skip the gradient and Hessian convergence checks for models with more than 10,000 observations (section 3). |
+
+The contextual term (a02) and the governance controls (d06) ran as registered; section 7 explains why they cannot move the focal estimate.
 
 ## 5. Prior work with this paper or these data
 

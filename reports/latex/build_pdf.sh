@@ -26,7 +26,7 @@ pandoc "$work/report.md" \
   --metadata subtitle="Prati (2023), Table 1: anti-democratic attitudes × level of democracy, life satisfaction" \
   --metadata author="Aleksandar Tomašević" \
   --metadata affiliation="University of Belgrade, Institute of Physics Belgrade" \
-  --metadata date="25 November 2026" \
+  --metadata date="25 November 2026 (section 4 revised 1 December 2026)" \
   --metadata runninghead="COS RP:HB robustness study IBYR, outcome report" \
   --output "$work/report.tex"
 
