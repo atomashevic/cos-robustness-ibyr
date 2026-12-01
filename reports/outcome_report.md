@@ -43,7 +43,7 @@ Every number in this report is recorded in `reports/claims.md`, with the script 
 
 ☒ Differences, described below
 
-The table lists how the code the multiverse ran at (commit `ea40556`) differs from the code at the registered commit (`5cb7ddf`). None of the differences changes a registered dimension, option, setting or seed: `R/06_fit_spec.R` is identical at the two commits, and `config/specifications.yaml` differs only in the registration flag and the OSF link. All were made before any outcome model was fitted.
+The table lists how the code the multiverse ran at (commit `ea40556`) differs from the code at the registered commit (`5cb7ddf`). None of the differences changes a registered dimension, option, setting or seed: `R/06_fit_spec.R` is identical at the two commits, and `config/specifications.yaml` differs only in the registration flag and the OSF link. All were in place when the multiverse ran. The imputation changes, the variable mapping and the lme4 check were made before the baseline model was fitted. The two World Bank scripts and the final version of the package installer were committed after the baseline run, at `ea40556`; the input files the two scripts build date from 2026-11-16 and were not rebuilt. Changes that only add logging, run records, output files or codebook citations (in `R/05_impute.R`, `R/07_run_baseline.R` and `config/variables.yaml`) or concern package installation (`R/00_packages.R`) are not listed in the table.
 
 | Dimension / option | What changed | Why |
 | --- | --- | --- |
